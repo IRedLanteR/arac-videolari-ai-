@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0e">
+<title>Araç Videoları AI — Automotive Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">AV<span>·</span></span><span><b>ARAÇ VİDEOLARI</b><small>AI CREATIVE STUDIO</small></span></a>
+    <div class="side-label">STÜDYO</div>
+    <nav>
+      <button class="nav-link active" data-view="templates"><span>▦</span> Şablonlar</button>
+      <button class="nav-link" data-view="studio"><span>◈</span> Oluştur</button>
+      <button class="nav-link" data-view="gallery"><span>▧</span> Galerim <i id="galleryCount">0</i></button>
+    </nav>
+    <div class="side-label space-top">HESAP</div>
+    <nav><button class="nav-link" data-view="about"><span>◉</span> Proje hakkında</button></nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span id="backendStatus">Arayüz hazır</span><small>v2.0 · HYBRID</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">AUTOMOTIVE STUDIO <span>/</span> <b id="crumbCurrent">ŞABLONLAR</b></div><div class="top-actions"><span class="free-pill">● HYBRID STÜDYO</span><button class="avatar">AV</button></div></header>
+    <section class="view active" id="view-templates">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span></span> EDITION 01 — AUTOMOTIVE VISUALS</div>
+          <h1>Aracını yeniden<br><em>yorumla.</em></h1>
+          <p>Fotoğrafını yükle, sinematik görünümünü seç ve kendi otomotiv görselini oluştur.</p>
+          <button class="primary-btn" data-go="studio">STÜDYOYU AÇ <span>↗</span></button>
+        </div>
+        <div class="hero-image"><div class="hero-overlay"></div><div class="hero-caption"><span>01 / 04</span><b>BUILT FOR THE BOLD</b><small>AUTOMOTIVE VISUAL CULTURE</small></div></div>
+      </div>
+      <div class="section-heading"><div><div class="eyebrow">VISUAL PRESETS</div><h2>Şablon koleksiyonu</h2><p>Fotoğrafına uygulayabileceğin görsel stiller.</p></div><span class="count">04 PRESET</span></div>
+      <div class="template-grid">
+        <article class="template-card" data-preset="noir"><div class="template-img noir"></div><div class="template-info"><div><b>NOIR STUDIO</b><small>Kontrastlı · Koyu stüdyo</small></div><span>↗</span></div></article>
+        <article class="template-card" data-preset="neon"><div class="template-img neon"></div><div class="template-info"><div><b>NEON DISTRICT</b><small>Gece · Şehir ışıkları</small></div><span>↗</span></div></article>
+        <article class="template-card" data-preset="motion"><div class="template-img motion"></div><div class="template-info"><div><b>TRACK MOTION</b><small>Yarış pisti · Dinamik</small></div><span>↗</span></div></article>
+        <article class="template-card" data-preset="warm"><div class="template-img warm"></div><div class="template-info"><div><b>GOLDEN HOUR</b><small>Sıcak tonlar · Gün batımı</small></div><span>↗</span></div></article>
+      </div>
+      <div class="notice"><span>ⓘ</span><p>Bu sürümde görsel stilleri tarayıcında, ücretsiz olarak uygulanır. Bulut tabanlı yapay zekâ video üretimi dahil değildir.</p></div>
+    </section>
+    <section class="view" id="view-studio">
+      <div class="page-title"><div class="eyebrow">CREATION WORKSPACE</div><h1>Yaratım stüdyosu</h1><p>Fotoğrafını düzenle veya aracın için sinematik dış çekim videosu üret.</p></div>
+      <div class="studio-layout">
+        <div class="preview-panel"><div class="panel-top"><b>ÖNİZLEME</b><span id="previewState">DOSYA BEKLENİYOR</span></div>
+          <div class="preview-stage" id="previewStage"><div class="upload-empty"><div class="upload-icon">＋</div><b>Aracının fotoğrafını ekle</b><span>JPG, PNG veya WEBP · En fazla 15 MB</span><label class="upload-btn" for="imageInput">FOTOĞRAF SEÇ</label><input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp"></div></div>
+          <div class="preview-footer"><span>LOCAL PREVIEW</span><span>ORİJİNAL DOSYAN CİHAZINDA KALIR</span></div>
+        </div>
+        <div class="controls-panel"><div class="control-section"><div class="control-heading"><b>01 / GÖRÜNÜM</b><span>PRESET</span></div>
+          <div class="preset-options">
+            <button class="preset-choice selected" data-preset="noir"><span class="swatch noir-swatch"></span><b>Noir Studio</b></button>
+            <button class="preset-choice" data-preset="neon"><span class="swatch neon-swatch"></span><b>Neon District</b></button>
+            <button class="preset-choice" data-preset="motion"><span class="swatch motion-swatch"></span><b>Track Motion</b></button>
+            <button class="preset-choice" data-preset="warm"><span class="swatch warm-swatch"></span><b>Golden Hour</b></button>
+          </div>
+        </div>
+        <div class="control-section"><div class="control-heading"><b>02 / AYARLAR</b><span>MANUEL</span></div>
+          <label class="range-label">Parlaklık <output id="brightnessVal">100%</output></label><input type="range" id="brightness" min="50" max="150" value="100">
+          <label class="range-label">Kontrast <output id="contrastVal">100%</output></label><input type="range" id="contrast" min="50" max="160" value="100">
+          <label class="range-label">Doygunluk <output id="saturationVal">100%</output></label><input type="range" id="saturation" min="0" max="180" value="100">
+        </div>
+        <div class="control-section"><div class="control-heading"><b>03 / DIŞA AKTAR</b><span>PNG</span></div><button class="export-btn" id="exportBtn" disabled>GÖRSELİ İNDİR <span>↓</span></button><button class="reset-btn" id="resetBtn">AYARLARI SIFIRLA</button></div>
+        <p class="fine-print">İşlem cihazında gerçekleşir. Fotoğrafın herhangi bir sunucuya yüklenmez. Bu araç fotoğraf filtresi uygular; nesne değiştirme veya yeni sahne üretme gibi AI işlemleri yapmaz.</p>
+        </div>
+      </div>
+      <section class="video-workspace" aria-labelledby="videoTitle">
+        <div class="video-head"><div><div class="eyebrow">GENERATIVE VIDEO LAB</div><h2 id="videoTitle">Sinematik video üretimi</h2><p>Aracının fotoğrafını referans alarak hareketli kamera ve dış mekân sahnesi oluştur.</p></div><span class="engine-badge">HYBRID AI</span></div>
+        <div class="video-grid">
+          <div class="video-form">
+            <label class="field-label" for="videoPrompt">SAHNE / ÇEKİM TARİFİ</label>
+            <textarea id="videoPrompt" rows="4" maxlength="1800" placeholder="Örn: Siyah spor otomobil, gün batımında kıvrımlı sahil yolunda ilerliyor. Kamera aracı alçak açıdan yandan takip ediyor; gerçekçi reklam filmi, doğal araç fiziği..."></textarea>
+            <div class="quick-prompts"><button type="button" data-prompt="coast">SAHİL YOLU</button><button type="button" data-prompt="mountain">DAĞ YOLU</button><button type="button" data-prompt="night">NEON ŞEHİR</button><button type="button" data-prompt="drone">DRONE TAKİBİ</button></div>
+            <div class="form-two">
+              <div><label class="field-label" for="cameraMove">KAMERA HAREKETİ</label><select id="cameraMove"><option value="low tracking shot, smooth side tracking camera">Yandan takip</option><option value="front three-quarter tracking shot, camera moves backwards">Önden takip</option><option value="smooth 360-degree orbit around the car">360° çevresinde dönüş</option><option value="low-angle cinematic dolly-in toward the car">Alçak açı yaklaşma</option><option value="aerial drone follow shot from above and behind">Drone takibi</option><option value="wide establishing shot, slow cinematic crane movement">Geniş dış çekim</option></select></div>
+              <div><label class="field-label" for="sceneStyle">SAHNE</label><select id="sceneStyle"><option value="coastal highway at golden hour, realistic scenery">Gün batımı sahil</option><option value="winding mountain road, dramatic mountains">Dağ yolu</option><option value="modern city at night with tasteful neon reflections">Gece şehir</option><option value="dense forest road with soft morning mist">Sisli orman</option><option value="wet asphalt city street after rain">Yağmurlu şehir</option><option value="premium automotive studio with dramatic lights">Stüdyo</option></select></div>
+              <div><label class="field-label" for="videoDuration">SÜRE</label><select id="videoDuration"><option value="5">5 saniye</option><option value="10">10 saniye</option><option value="15">15 saniye</option></select></div>
+            </div>
+            <div class="engine-select"><label class="field-label" for="videoEngine">ÜRETİM MOTORU</label><select id="videoEngine"><option value="fal">Bulut AI · Kling 3.0 (API anahtarı gerekir)</option><option value="comfy">Yerel AI · ComfyUI (kendi bilgisayarın)</option></select><small id="engineHelp">Bulut üretimi sağlayıcı hesabındaki kullanım ücretine tabidir. API anahtarı sunucuda saklanır.</small></div>
+            <label class="check-line"><input type="checkbox" id="generateAudio" checked><span>Model destekliyorsa doğal ortam / motor sesi üret</span></label>
+            <button class="primary-btn generate-btn" id="generateVideoBtn" type="button">SİNEMATİK VİDEO ÜRET <span>↗</span></button>
+            <div class="generation-status" id="generationStatus" role="status" aria-live="polite">Önce yukarıdan aracının fotoğrafını yükle. Ardından çekim tarzını seç.</div>
+          </div>
+          <div class="video-result">
+            <div class="panel-top"><b>VİDEO ÇIKTISI</b><span id="videoResultState">BEKLEMEDE</span></div>
+            <div class="video-result-stage" id="videoResultStage"><div class="result-placeholder"><span>▶</span><b>Sinematik çekimin burada görünecek</b><small>Üretim tamamlandığında MP4 önizlemesi ve indirme bağlantısı açılır.</small></div></div>
+            <div class="result-actions"><a id="downloadVideo" class="export-btn disabled" href="#" download="arac-videolari-ai.mp4" aria-disabled="true">VİDEOYU İNDİR ↓</a><button id="openVideo" class="reset-btn" type="button" disabled>YENİ SEKMEDE AÇ ↗</button></div>
+            <p class="fine-print">Video üretimi gerçek bir AI modelinde çalışır; süre ve sonuç model yoğunluğuna bağlıdır. Yerel motor için ComfyUI API iş akışı kurulmalıdır.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="view" id="view-gallery"><div class="page-title"><div class="eyebrow">YOUR CREATIONS</div><h1>Galerim</h1><p>Bu tarayıcıda kaydettiğin çalışmalar.</p></div><div class="gallery-grid" id="galleryGrid"><div class="gallery-empty">Henüz kaydedilmiş bir çalışman yok.</div></div></section>
+    <section class="view" id="view-about"><div class="page-title"><div class="eyebrow">ABOUT THE PROJECT</div><h1>Üretim özgür olmalı.</h1><p>Araç Videoları AI, otomobil tutkunları için geliştirilen ücretsiz bir yaratıcı stüdyo başlangıç projesidir.</p></div><div class="about-card"><h3>Şeffaf ve ücretsiz</h3><p>Bu başlangıç sürümü üyelik, abonelik veya ücretli API gerektirmez. Fotoğraf düzenleme işlemleri tarayıcıda yapılır. Gerçek metinden-video ve görüntüden-video üretimi için ayrıca bir model sunucusu gerekir; bu proje böyle bir hizmet varmış gibi davranmaz.</p><h3>Gizlilik</h3><p>Yüklediğin görsel yalnızca tarayıcı belleğinde işlenir. İndirme işlemi cihazına yapılır.</p></div></section>
+    <footer>ARAÇ VİDEOLARI AI <span>INDEPENDENT AUTOMOTIVE CREATIVE STUDIO</span><span>© 2026</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
